@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Algebra Mistake Detector</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f7fb;
+        }
+        .box {
+            margin: 10px;
+        }
+        input {
+            padding: 8px;
+            width: 220px;
+        }
+        .correct {
+            color: green;
+        }
+        .wrong {
+            color: red;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Algebra Step-by-Step Solver designed and created by Dr.Nirmal Sahuji</h2>
+<h3>Solve: 2x + 10 = 30</h3>
+
+<div class="box">
+    Step 1: <input id="step1" placeholder="Enter equation">
+</div>
+
+<div class="box">
+    Step 2: <input id="step2" placeholder="Next step">
+</div>
+
+<div class="box">
+    Step 3: <input id="step3" placeholder="Next step">
+</div>
+
+<div class="box">
+    Step 4: <input id="step4" placeholder="Next step">
+</div>
+
+<div class="box">
+    Final Answer: <input id="final" placeholder="x = ?">
+</div>
+
+<button onclick="checkAnswer()">Check</button>
+<button onclick="resetForm()">Reset</button>
+
+<h3 id="result"></h3>
+
+<script>
+
+function checkAnswer() {
+
+    let s1 = document.getElementById("step1").value.replace(/\s/g,'');
+    let s2 = document.getElementById("step2").value.replace(/\s/g,'');
+    let s3 = document.getElementById("step3").value.replace(/\s/g,'');
+    let s4 = document.getElementById("step4").value.replace(/\s/g,'');
+    let final = document.getElementById("final").value.replace(/\s/g,'');
+
+    let feedback = "";
+
+    // Step 1
+    if (s1 === "2x+10=30") {
+        feedback += "<div class='correct'>Step 1 correct</div>";
+    } else {
+        feedback += "<div class='wrong'>Step 1 incorrect (Check equation)</div>";
+    }
+
+    // Step 2
+    if (s2 === "2x=30-10") {
+        feedback += "<div class='correct'>Step 2 correct</div>";
+    } else if (s2.includes("+5")) {
+        feedback += "<div class='wrong'>Sign error! You should subtract 5</div>";
+    } else {
+        feedback += "<div class='wrong'>Step 2 incorrect</div>";
+    }
+
+    // Step 3
+    if (s3 === "2x=20") {
+        feedback += "<div class='correct'>Step 3 correct</div>";
+    } else {
+        feedback += "<div class='wrong'>Calculation mistake in Step 3</div>";
+    }
+
+    // Step 4
+    if (s4 === "x=20/2") {
+        feedback += "<div class='correct'>Step 4 correct</div>";
+    } else {
+        feedback += "<div class='wrong'>Division step incorrect</div>";
+    }
+
+    // Final Answer
+    if (final === "x=10") {
+        feedback += "<div class='correct'>Final Answer Correct 🎉</div>";
+    } else {
+        feedback += "<div class='wrong'>Final Answer Incorrect</div>";
+    }
+
+    document.getElementById("result").innerHTML = feedback;
+}
+
+
+// RESET FUNCTION
+function resetForm() {
+    if (confirm("Do you want to reset all steps?")) {
+
+        document.getElementById("step1").value = "";
+        document.getElementById("step2").value = "";
+        document.getElementById("step3").value = "";
+        document.getElementById("step4").value = "";
+        document.getElementById("final").value = "";
+
+        document.getElementById("result").innerHTML = "";
+
+        document.getElementById("step1").focus();
+    }
+}
+
+</script>
+
+</body>
+</html>
